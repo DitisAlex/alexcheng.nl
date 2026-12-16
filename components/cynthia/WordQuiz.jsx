@@ -37,6 +37,12 @@ export default function WordQuiz({ numbers = [], onSubmit, onDone }) {
       t.forEach(clearTimeout);
     };
   }, []);
+  // Focus straight away so she can type without tapping first. On phones the page
+  // already opened the keyboard during the last passcode tap (see pages/cynthia).
+  useEffect(() => {
+    const id = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 50);
+    return () => clearTimeout(id);
+  }, []);
   const later = (fn, ms) => timers.current.push(setTimeout(() => alive.current && fn(), ms));
 
   const check = async (word) => {

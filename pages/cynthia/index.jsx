@@ -60,6 +60,9 @@ const Wrapped = () => {
   const wrongWords = useRef(0);
   const payloadRef = useRef(null);
   const passRef = useRef("");
+  // iOS only opens the keyboard for focus() inside a tap. The 6th passcode tap
+  // focuses this hidden input; the quiz then takes the focus with the keyboard still up.
+  const keeperRef = useRef(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -126,10 +129,13 @@ const Wrapped = () => {
 
   const tryCode = useCallback(
     async (code) => {
+      const touch = window.matchMedia?.("(pointer: coarse)").matches;
+      if (touch) keeperRef.current?.focus({ preventScroll: true });
       try {
         const payload = await fetch(PAYLOAD_URL, { cache: "no-store" }).then((r) => r.json());
         const gate = await openGate(payload, code);
         if (!gate?.quiz?.numbers?.length) {
+          keeperRef.current?.blur();
           wrongCount.current += 1;
           if (wrongCount.current === 3) ping("wrong");
           return false;
@@ -140,6 +146,7 @@ const Wrapped = () => {
         setQuiz(gate.quiz);
         return true;
       } catch {
+        keeperRef.current?.blur();
         return false;
       }
     },
@@ -204,6 +211,13 @@ const Wrapped = () => {
       {data && !giftDone ? (
         <GiftReveal onReveal={() => setShowStories(true)} onDone={() => setGiftDone(true)} />
       ) : null}
+      <input
+        ref={keeperRef}
+        aria-hidden="true"
+        tabIndex={-1}
+        readOnly
+        style={{ position: "fixed", top: 0, left: 0, width: 1, height: 1, opacity: 0, fontSize: 16, border: 0, padding: 0, pointerEvents: "none" }}
+      />
       {quiz && !quizDone ? (
         <WordQuiz numbers={quiz.numbers} onSubmit={tryWord} onDone={() => setQuizDone(true)} />
       ) : null}
