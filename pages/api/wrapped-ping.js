@@ -24,6 +24,18 @@ function device(ua = "") {
   return "onbekend apparaat";
 }
 
+// Who gets pinged on Discord. WRAPPED_NOTIFY_MENTION can be "<@yourUserId>" to
+// ping only you; without it the message pings @everyone who can see the channel.
+function discordBody(text) {
+  const mention = (process.env.WRAPPED_NOTIFY_MENTION || "@everyone").trim();
+  const user = mention.match(/^<@!?(\d{5,25})>$/);
+  if (user) return { content: `${mention} ${text}`, allowed_mentions: { users: [user[1]] } };
+  if (mention === "@everyone" || mention === "@here") {
+    return { content: `${mention} ${text}`, allowed_mentions: { parse: ["everyone"] } };
+  }
+  return { content: text, allowed_mentions: { parse: [] } };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   let event;
@@ -55,7 +67,7 @@ export default async function handler(req, res) {
       await fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ content: text, allowed_mentions: { parse: [] } }),
+        body: JSON.stringify(discordBody(text)),
       });
     } else {
       await fetch(url, { method: "POST", headers: { Title: "Ons 2026", Tags: "gift" }, body: text });
