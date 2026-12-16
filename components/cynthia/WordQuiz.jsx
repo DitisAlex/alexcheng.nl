@@ -157,8 +157,12 @@ export default function WordQuiz({ numbers = [], onSubmit, onDone }) {
 
       <style jsx>{`
         .wq-root {
+          --bleed: 140px;
           position: fixed;
-          inset: 0;
+          left: 0;
+          right: 0;
+          top: calc(-1 * var(--bleed));
+          bottom: calc(-1 * var(--bleed));
           z-index: 1060;
           overflow: hidden;
           color: #fff;
@@ -189,7 +193,7 @@ export default function WordQuiz({ numbers = [], onSubmit, onDone }) {
           flex-direction: column;
           align-items: center;
           text-align: center;
-          padding: max(13vh, calc(env(safe-area-inset-top) + 72px)) 16px 24px;
+          padding: calc(var(--bleed) + max(13vh, calc(env(safe-area-inset-top) + 72px))) 16px 24px;
           animation: wq-in 600ms ease both;
         }
         .wq-pill {

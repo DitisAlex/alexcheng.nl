@@ -293,11 +293,16 @@ export default function Lockscreen({ length = 6, onSubmit, onUnlocked }) {
 
       <style jsx global>{`
         .ls-root {
+          /* Bleeds past the viewport so the wallpaper also fills the area
+             under Safari's status bar and toolbar. Content stays put. */
+          --bleed: 140px;
           position: fixed;
-          inset: 0;
+          left: 0;
+          right: 0;
+          top: calc(-1 * var(--bleed));
           z-index: 9999;
-          height: 100vh;
-          height: 100dvh;
+          height: calc(100vh + 2 * var(--bleed));
+          height: calc(100dvh + 2 * var(--bleed));
           overflow: hidden;
           color: #fff;
           font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
@@ -403,8 +408,12 @@ export default function Lockscreen({ length = 6, onSubmit, onUnlocked }) {
         }
 
         .ls-content {
-          position: relative;
-          height: 100%;
+          position: absolute;
+          top: var(--bleed);
+          left: 0;
+          right: 0;
+          height: 100vh;
+          height: 100dvh;
           max-width: 380px;
           margin: 0 auto;
           display: flex;

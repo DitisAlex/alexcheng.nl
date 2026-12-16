@@ -156,7 +156,10 @@ export default function GiftReveal({ onReveal, onDone }) {
       <style jsx>{`
         .gr-root {
           position: fixed;
-          inset: 0;
+          left: 0;
+          right: 0;
+          top: -140px;
+          bottom: -140px;
           z-index: 1050;
           display: flex;
           flex-direction: column;
