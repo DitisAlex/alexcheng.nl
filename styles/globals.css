@@ -22,13 +22,16 @@
         */
         --color-bg-dark: #141414;
         --color-text-dark: #FFFDFA;
+        --color-card-light: #4c61d4;
+        --color-card-dark: #1e2131;
+        --color-secondary-on-dark: #5b9bea;
     }
 
-    [class='light']{
+    html.light{
         @apply bg-[var(--color-bg-light)] transition-colors ease-in duration-300;
     }
 
-    [class='dark']{
+    html.dark{
         @apply bg-[var(--color-bg-dark)] transition-colors ease-in duration-300;
     }
 
@@ -65,16 +68,41 @@
         resize: none
     }
 
+    /* Timeline cards: light text on the card in both themes; in dark mode the
+       card itself goes dark (the bright blue block glared on the dark page). */
     .vertical-timeline-element{
-        @apply text-[var(--color-text-dark)] dark:text-[var(--color-text-light)]
+        @apply text-[var(--color-text-dark)]
+    }
+    /* Slightly deeper blue than --color-primary so white text is readable (4.5:1+). */
+    .light .vertical-timeline-element-content {
+        background: var(--color-card-light) !important;
+    }
+    .light .vertical-timeline-element-content-arrow {
+        border-right-color: var(--color-card-light) !important;
+    }
+    .dark .vertical-timeline-element-content {
+        background: var(--color-card-dark) !important;
+        box-shadow: 0 3px 0 var(--color-primary) !important;
+    }
+    .dark .vertical-timeline-element-content-arrow {
+        border-right-color: var(--color-card-dark) !important;
+    }
+    .dark .vertical-timeline-element-title {
+        color: var(--color-primary);
     }
 
+    /* Date: inside the card on small screens, beside the timeline on large ones. */
     .date {
-        @apply text-[var(--color-text-dark)] dark:text-[var(--color-text-light)] lg:text-[var(--color-text-light)] lg:dark:text-[var(--color-text-dark)]
+        @apply text-[var(--color-text-dark)] lg:text-[var(--color-text-light)] lg:dark:text-[var(--color-text-dark)]
     }
 
     .icon {
-        @apply bg-[var(--color-secondary)] text-[var(--color-text-dark)] dark:text-[var(--color-text-light)]
+        @apply bg-[var(--color-secondary)] text-[var(--color-text-dark)]
+    }
+
+    /* Grey glow shadows look harsh on the dark background: soften them. */
+    .dark .shadow-gray-400 {
+        --tw-shadow-color: rgba(255, 255, 255, 0.12);
     }
 }
 

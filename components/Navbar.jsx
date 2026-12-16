@@ -15,28 +15,34 @@ const Navbar = () => {
   };
 
   const [mounted, setMounted] = useState(false);
+  // System theme is disabled, so the raw theme is always "light" or "dark".
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  // Only "light" and "dark" exist; a leftover "system" (from the old setup)
+  // would leave the page without a theme class, so reset it to light.
+  useEffect(() => {
+    if (mounted && theme !== "light" && theme !== "dark") setTheme("light");
+  }, [mounted, theme, setTheme]);
+
   if (!mounted) {
     return null;
   }
 
   // Hide the navbar entirely on the hidden surprise page.
-  if (router.pathname === "/cynthia") {
+  if (router.pathname.startsWith("/cynthia")) {
     return null;
   }
 
   const handleChangeTheme = () => {
-    if (theme === "light" || theme === "system") setTheme("dark");
-    else if (theme === "dark") setTheme("light");
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
-    <div className="fixed top-0 w-full h-20 shadow-md z-[100] bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-dark)] dark:shadow-gray-400">
+    <div className="fixed top-0 w-full h-20 shadow-md z-[100] bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-dark)] dark:shadow-black/60 dark:border-b dark:border-white/10">
       <div className="flex justify-between items-center w-full h-full px-6 mr-4 2xl:px-10">
         <Link href="/">
           <Image
@@ -72,7 +78,7 @@ const Navbar = () => {
             className="ml-10 hover:text-[var(--color-highlight)] hover:scale-110 ease-in duration-300"
             onClick={handleChangeTheme}
           >
-            {theme === "light" ? (
+            {theme !== "dark" ? (
               <MdOutlineDarkMode size={25} />
             ) : (
               <MdOutlineLightMode size={25} />
@@ -112,7 +118,7 @@ const Navbar = () => {
                 />
               </Link>
               <div className="rounded-full shadow-md shadow-gray-400 p-2 mr-4 cursor-pointer hover:scale-110 ease-in duration-150">
-                {theme === "light" ? (
+                {theme !== "dark" ? (
                   <MdOutlineDarkMode onClick={handleChangeTheme} size={20} />
                 ) : (
                   <MdOutlineLightMode onClick={handleChangeTheme} size={20} />

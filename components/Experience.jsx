@@ -24,6 +24,32 @@ const Experience = () => {
             contentArrowStyle={{
               borderRight: "10px solid var(--color-primary)",
             }}
+            date="Jan 2026 - Present"
+            dateClassName="date"
+            icon={<MdWork />}
+            iconClassName="icon"
+          >
+            <h3 className="vertical-timeline-element-title">AI Engineer</h3>
+            <h4 className="vertical-timeline-element-subtitle">
+              Coolblue
+            </h4>
+            <p>
+              At Coolblue, I build LLM-powered shopping assistants that give
+              customers conversational product advice, helping them find and
+              choose the product that fits their needs.
+            </p>
+            <p>
+              My work ranges from designing the AI agents and their prompts to
+              evaluating their quality, so that the advice customers get is
+              helpful, accurate and grounded in product knowledge.
+            </p>
+          </VerticalTimelineElement>
+          <VerticalTimelineElement
+            className="vertical-timeline-element"
+            contentStyle={{ background: "var(--color-primary)" }}
+            contentArrowStyle={{
+              borderRight: "10px solid var(--color-primary)",
+            }}
             date="Mar 2025 - Aug 2025"
             dateClassName="date"
             icon={<MdWork />}
