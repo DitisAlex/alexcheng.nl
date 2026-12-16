@@ -5,12 +5,16 @@ import WrappedStories from "../../components/cynthia/WrappedStories";
 import GiftReveal from "../../components/cynthia/GiftReveal";
 import WordQuiz from "../../components/cynthia/WordQuiz";
 import { decryptAsset, decryptWrapped, openGate } from "../../lib/wrappedCrypto";
+import { getTheme } from "../../components/cynthia/wrapped/theme";
 
 // Private year recap. The data (and music) ship encrypted in public/wrapped/;
 // two locks: the passcode opens the word quiz, passcode + word open the data.
 const PAYLOAD_URL = "/wrapped/2026.enc.json";
 const VOLUME = 0.6;
 const SITE = "https://www.alexcheng.nl";
+// Page background behind the iPhone status bar / toolbar, per screen.
+const LOCK_BG = { color: "#ff8fab", image: "linear-gradient(160deg, #ffe3ec 0%, #ffc2d4 28%, #ff8fab 58%, #ff5d8f 100%)" };
+const PLUM_BG = { color: "#1c0512", image: "none" };
 
 // Notify Alex (via /api/wrapped-ping) once per event per visit.
 // Visiting /cynthia?noping=1 once turns pings off on that device (for his own testing).
@@ -53,6 +57,7 @@ const Wrapped = () => {
   const [giftDone, setGiftDone] = useState(false);
   const [hasMusic, setHasMusic] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
   const audioRef = useRef(null);
   const primed = useRef(false);
   const mutedRef = useRef(false);
@@ -174,6 +179,31 @@ const Wrapped = () => {
     [startMusic]
   );
 
+  // Paint html/body in the current screen's colour so Safari's bars and the
+  // overscroll area never show white.
+  const slide = data?.slides?.[slideIndex];
+  const pageBg = !unlocked ? LOCK_BG : !giftDone || !slide ? PLUM_BG : { color: getTheme(slide.theme).bg, image: "none" };
+  useEffect(() => {
+    const els = [document.documentElement, document.body];
+    els.forEach((el) => {
+      el.style.backgroundColor = pageBg.color;
+      el.style.backgroundImage = pageBg.image;
+      el.style.backgroundAttachment = "fixed";
+      el.style.overscrollBehavior = "none";
+    });
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", pageBg.color);
+  }, [pageBg.color, pageBg.image]);
+  useEffect(
+    () => () =>
+      [document.documentElement, document.body].forEach((el) => {
+        el.style.backgroundColor = "";
+        el.style.backgroundImage = "";
+        el.style.backgroundAttachment = "";
+        el.style.overscrollBehavior = "";
+      }),
+    []
+  );
+
   const toggleMute = (e) => {
     e.stopPropagation();
     const audio = audioRef.current;
@@ -207,7 +237,10 @@ const Wrapped = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={`${SITE}/og/ons-2026.png`} />
       </Head>
-      {data && showStories ? <WrappedStories data={data} onSlide={(i, n) => n > 1 && i >= n - 2 && ping("end")} /> : null}
+      {data && showStories ? <WrappedStories data={data} onSlide={(i, n) => {
+            setSlideIndex(i);
+            if (n > 1 && i >= n - 2) ping("end");
+          }} /> : null}
       {data && !giftDone ? (
         <GiftReveal onReveal={() => setShowStories(true)} onDone={() => setGiftDone(true)} />
       ) : null}
