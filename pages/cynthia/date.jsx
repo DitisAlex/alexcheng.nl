@@ -193,6 +193,7 @@ const Cynthia = () => {
     <div className="cynthia-bg relative min-h-screen w-full overflow-hidden flex items-center justify-center px-4 py-10 text-pink-900">
       <Head>
         <title>💌 Voor Cynthia</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>" />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
