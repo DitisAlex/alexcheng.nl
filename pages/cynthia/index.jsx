@@ -13,7 +13,8 @@ const PAYLOAD_URL = "/wrapped/2026.enc.json";
 const VOLUME = 0.6;
 const SITE = "https://www.alexcheng.nl";
 // Page background behind the iPhone status bar / toolbar, per screen.
-const LOCK_BG = { color: "#ff8fab", image: "linear-gradient(160deg, #ffe3ec 0%, #ffc2d4 28%, #ff8fab 58%, #ff5d8f 100%)" };
+// Must match the edge colour in Lockscreen (.ls-edge), WordQuiz and GiftReveal.
+const LOCK_BG = { color: "#d4869b", image: "none" };
 const PLUM_BG = { color: "#1c0512", image: "none" };
 
 // Notify Alex (via /api/wrapped-ping) once per event per visit.
@@ -224,9 +225,9 @@ const Wrapped = () => {
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>" />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#ff8fab" />
+        <meta name="theme-color" content="#d4869b" />
         {/* Before React runs: no white page behind Safari's bars. */}
-        <style>{`html,body{background:#ff8fab!important;overscroll-behavior:none}`}</style>
+        <style>{`html,body{background:#d4869b!important;overscroll-behavior:none}`}</style>
         <meta name="description" content="Een cadeautje voor jou. Alleen te openen met onze code." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE}/cynthia`} />

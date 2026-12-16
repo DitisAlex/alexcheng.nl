@@ -97,6 +97,7 @@ export default function WordQuiz({ numbers = [], onSubmit, onDone }) {
   return (
     <div className={`wq-root ${status === "fading" ? "wq-fade" : ""}`} role="dialog" aria-label="Woordraadsel">
       <div className="wq-glow" aria-hidden="true" />
+      <div className="wq-edge" aria-hidden="true" />
       <div className="wq-inner">
         <span className="wq-pill">Nog één slotje 🔐</span>
         <h1 className="wq-title">Raad het woord</h1>
@@ -186,6 +187,22 @@ export default function WordQuiz({ numbers = [], onSubmit, onDone }) {
           border-radius: 50%;
           background: radial-gradient(circle, rgba(255, 125, 170, 0.35) 0%, rgba(255, 125, 170, 0) 65%);
           pointer-events: none;
+        }
+        /* Fades the screen's edges into the solid colour Safari paints under
+           its status bar and toolbar (same colour as html/body on this screen). */
+        .wq-edge {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(
+            to bottom,
+            #1c0512 0,
+            #1c0512 var(--bleed),
+            rgba(0, 0, 0, 0) calc(var(--bleed) + 56px),
+            rgba(0, 0, 0, 0) calc(100% - var(--bleed) - 56px),
+            #1c0512 calc(100% - var(--bleed)),
+            #1c0512 100%
+          );
         }
         .wq-inner {
           position: relative;

@@ -98,6 +98,7 @@ export default function GiftReveal({ onReveal, onDone }) {
       onClick={open}
     >
       <div className="gr-glow" />
+      <div className="gr-edge" aria-hidden="true" />
       <div className="gr-stars" aria-hidden="true">
         {Array.from({ length: 14 }, (_, i) => (
           <span
@@ -177,6 +178,21 @@ export default function GiftReveal({ onReveal, onDone }) {
           outline: none;
           background: radial-gradient(120% 80% at 50% 45%, #7a1640 0%, #3a0a22 55%, #1c0512 100%);
           transition: opacity 850ms ease, transform 900ms cubic-bezier(0.5, 0, 0.75, 0);
+        }
+        /* Fades the edges into the solid colour Safari paints under its bars. */
+        .gr-edge {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(
+            to bottom,
+            #1c0512 0,
+            #1c0512 140px,
+            rgba(0, 0, 0, 0) calc(140px + 56px),
+            rgba(0, 0, 0, 0) calc(100% - 140px - 56px),
+            #1c0512 calc(100% - 140px),
+            #1c0512 100%
+          );
         }
         .gr-fade {
           opacity: 0;

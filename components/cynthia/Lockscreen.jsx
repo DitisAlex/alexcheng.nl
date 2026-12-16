@@ -227,6 +227,7 @@ export default function Lockscreen({ length = 6, onSubmit, onUnlocked }) {
       </div>
       {/* Frosted passcode overlay */}
       <div className="ls-frost" aria-hidden="true" />
+      <div className="ls-edge" aria-hidden="true" />
 
       <div className="ls-content">
         <div className="ls-clock" aria-hidden={!time}>
@@ -407,6 +408,22 @@ export default function Lockscreen({ length = 6, onSubmit, onUnlocked }) {
           backdrop-filter: blur(28px) saturate(1.4);
         }
 
+        /* Fades the screen's edges into the solid colour Safari paints under
+           its status bar and toolbar (same colour as html/body on this screen). */
+        .ls-edge {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(
+            to bottom,
+            #d4869b 0,
+            #d4869b var(--bleed),
+            rgba(0, 0, 0, 0) calc(var(--bleed) + 56px),
+            rgba(0, 0, 0, 0) calc(100% - var(--bleed) - 56px),
+            #d4869b calc(100% - var(--bleed)),
+            #d4869b 100%
+          );
+        }
         .ls-content {
           position: absolute;
           top: var(--bleed);
