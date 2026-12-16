@@ -186,8 +186,8 @@ const Wrapped = () => {
   useEffect(() => {
     const els = [document.documentElement, document.body];
     els.forEach((el) => {
-      el.style.backgroundColor = pageBg.color;
-      el.style.backgroundImage = pageBg.image;
+      el.style.setProperty("background-color", pageBg.color, "important");
+      el.style.setProperty("background-image", pageBg.image, "important");
       el.style.backgroundAttachment = "fixed";
       el.style.overscrollBehavior = "none";
     });
@@ -224,7 +224,9 @@ const Wrapped = () => {
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>" />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#ff5d8f" />
+        <meta name="theme-color" content="#ff8fab" />
+        {/* Before React runs: no white page behind Safari's bars. */}
+        <style>{`html,body{background:#ff8fab!important;overscroll-behavior:none}`}</style>
         <meta name="description" content="Een cadeautje voor jou. Alleen te openen met onze code." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE}/cynthia`} />
@@ -244,6 +246,21 @@ const Wrapped = () => {
       {data && !giftDone ? (
         <GiftReveal onReveal={() => setShowStories(true)} onDone={() => setGiftDone(true)} />
       ) : null}
+      {/* Full-bleed colour layer that reaches under Safari's status bar and toolbar. */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          left: 0,
+          right: 0,
+          top: "-30vh",
+          bottom: "-30vh",
+          zIndex: 0,
+          pointerEvents: "none",
+          backgroundColor: pageBg.color,
+          backgroundImage: pageBg.image,
+        }}
+      />
       <input
         ref={keeperRef}
         aria-hidden="true"
